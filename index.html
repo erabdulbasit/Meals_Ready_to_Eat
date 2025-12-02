@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MRE - Meals Ready To Eat | Advanced</title>
+
+    <!-- GOOGLE FONTS -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* GLOBAL */
+      :root {
+        --green: #1d8a4b;
+        --dark: #111;
+        --light: #f4f4f4;
+        --glass: rgba(255, 255, 255, 0.2);
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: var(--light);
+        transition: 0.3s;
+      }
+
+      /* DARK MODE */
+      .dark-mode {
+        background: #121212;
+        color: #fff;
+      }
+      .dark-card {
+        background: rgba(255, 255, 255, 0.08) !important;
+        backdrop-filter: blur(10px);
+      }
+
+      /* NAVBAR */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: #ffffffcc;
+        backdrop-filter: blur(10px);
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav .logo {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--green);
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: #000;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      nav a.active {
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      /* DARK SWITCH */
+      #darkToggle {
+        cursor: pointer;
+        background: var(--green);
+        padding: 6px 13px;
+        color: #fff;
+        border-radius: 6px;
+      }
+
+      /* PAGE SECTIONS */
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+
+      /* HERO */
+      .hero {
+        background: url("https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1400&q=70");
+        height: 70vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: white;
+        padding-left: 50px;
+      }
+
+      .hero h1 {
+        font-size: 55px;
+        width: 60%;
+      }
+
+      .hero p {
+        width: 50%;
+        font-size: 18px;
+        margin-bottom: 25px;
+      }
+
+      .btn {
+        background: var(--green);
+        padding: 14px 24px;
+        color: #fff;
+        display: inline-block;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* SECTIONS */
+      .section {
+        padding: 70px 40px;
+        text-align: center;
+      }
+
+      /* FEATURES */
+      .features {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .feature-box {
+        width: 280px;
+        background: #ffffffcc;
+        backdrop-filter: blur(10px);
+        box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+        padding: 25px;
+        border-radius: 14px;
+        transition: 0.3s;
+      }
+      .feature-box:hover {
+        transform: translateY(-8px);
+      }
+
+      /* PRODUCTS */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 25px;
+        padding: 20px;
+      }
+
+      .card {
+        background: #ffffffdd;
+        backdrop-filter: blur(10px);
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .card:hover {
+        transform: scale(1.03);
+      }
+
+      /* MODAL */
+      #modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        width: 350px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 14px;
+      }
+
+      /* CONTACT */
+      form {
+        width: 350px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      input,
+      textarea {
+        padding: 12px;
+        border: 1px solid #888;
+        border-radius: 8px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: #111;
+        color: #fff;
+        padding: 25px;
+        margin-top: 40px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <div class="logo">MRE</div>
+
+      <ul>
+        <li><a class="nav-btn active" data-page="home">Home</a></li>
+        <li><a class="nav-btn" data-page="about">About</a></li>
+        <li><a class="nav-btn" data-page="products">Products</a></li>
+        <li><a class="nav-btn" data-page="contact">Contact</a></li>
+      </ul>
+
+      <div id="darkToggle">Dark</div>
+    </nav>
+
+    <!-- HOME -->
+    <div id="home" class="page active">
+      <header class="hero">
+        <h1>Meals Ready To Eat — Anytime. Anywhere.</h1>
+        <p>
+          Delicious, healthy and portable meals designed to be eaten without any
+          electricity or cooking.
+        </p>
+        <span class="btn" onclick="switchPage('products')"
+          >Explore Products</span
+        >
+      </header>
+
+      <section class="section">
+        <h2>Why Choose MRE?</h2>
+        <div class="features">
+          <div class="feature-box">
+            <h3>No Electricity Needed</h3>
+            <p>Ready instantly.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Long Shelf Life</h3>
+            <p>Perfect for emergencies.</p>
+          </div>
+          <div class="feature-box">
+            <h3>Lightweight & Portable</h3>
+            <p>Best for travel.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="page">
+      <section class="section">
+        <h2>About MRE</h2>
+        <p>
+          Our mission is to deliver high-quality ready-to-eat meals for
+          military, camping, emergency survival, and daily convenience.
+        </p>
+        <h3>What We Offer</h3>
+        <ul style="list-style: none; padding: 0">
+          <li>✔ High calorie balanced meals</li>
+          <li>✔ Travel & trekking friendly</li>
+          <li>✔ Premium packaging</li>
+          <li>✔ No refrigeration required</li>
+          <li>✔ 18+ months shelf life</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="products" class="page">
+      <section class="section">
+        <h2>Our Meals</h2>
+
+        <div class="product-grid">
+          <div
+            class="card"
+            onclick="openModal('Veg Biryani','Aromatic and flavorful ready-to-eat biryani.')"
+          >
+            <h3>Veg Biryani</h3>
+            <p>Spicy & flavorful.</p>
+          </div>
+
+          <div
+            class="card"
+            onclick="openModal('Paneer Curry','Rich paneer curry meal with spices.')"
+          >
+            <h3>Paneer Curry</h3>
+            <p>Creamy and protein-rich.</p>
+          </div>
+
+          <div
+            class="card"
+            onclick="openModal('Dal + Chapati','Complete Indian meal pack.')"
+          >
+            <h3>Dal + Chapati</h3>
+            <p>Perfect balanced meal.</p>
+          </div>
+
+          <div
+            class="card"
+            onclick="openModal('Upma Pack','Light and tasty breakfast.')"
+          >
+            <h3>Upma Pack</h3>
+            <p>South Indian special.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="page">
+      <section class="section">
+        <h2>Contact Us</h2>
+        <form id="form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Email Address" required />
+          <textarea placeholder="Message" required></textarea>
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+        <p id="msg"></p>
+      </section>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal">
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+        <button style="margin-top: 15px" class="btn" onclick="closeModal()">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <footer>© 2025 MRE - Meals Ready To Eat</footer>
+
+    <script>
+      // PAGE SWITCHER
+      function switchPage(page) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document.getElementById(page).classList.add("active");
+
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        document
+          .querySelector(`.nav-btn[data-page="${page}"]`)
+          .classList.add("active");
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.addEventListener("click", () =>
+          switchPage(b.getAttribute("data-page"))
+        );
+      });
+
+      // DARK MODE
+      let dark = false;
+      document.getElementById("darkToggle").onclick = () => {
+        dark = !dark;
+        document.body.classList.toggle("dark-mode");
+
+        document
+          .querySelectorAll(".card,.feature-box,.modal-content")
+          .forEach((e) => e.classList.toggle("dark-card"));
+
+        document.getElementById("darkToggle").textContent = dark
+          ? "Light"
+          : "Dark";
+      };
+
+      // MODAL POPUP
+      function openModal(title, desc) {
+        document.getElementById("modalTitle").innerText = title;
+        document.getElementById("modalDesc").innerText = desc;
+        document.getElementById("modal").style.display = "flex";
+      }
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+
+      // CONTACT FORM
+      document.getElementById("form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("msg").innerText = "Message sent!";
+      });
+    </script>
+  </body>
+</html>
